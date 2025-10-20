@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Static Demo Site</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>My Static Demo Site</h1>
+    <p class="subtitle">Testing GitHub Pages / Static hosting</p>
+  </header>
+
+  <main class="content">
+    <section class="card">
+      <h2>Hello from GitHub Pages</h2>
+      <p>This is a minimal static site to verify hosting. It includes a stylesheet and a tiny script.</p>
+      <a class="btn" href="#demo" id="showMessage">Click to show a message</a>
+    </section>
+
+    <section id="demo" class="card hidden">
+      <h3>Demo Message</h3>
+      <p id="message">—</p>
+    </section>
+
+    <section class="card">
+      <h3>Useful Links</h3>
+      <ul>
+        <li><a href="https://docs.github.com/en/pages" target="_blank" rel="noopener">GitHub Pages docs</a></li>
+        <li><a href="https://pages.github.com/" target="_blank" rel="noopener">Get started with Pages</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Built for testing • &copy; <span id="year"></span></small>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('showMessage').addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('demo').classList.remove('hidden');
+      document.getElementById('message').textContent = 'It works! Your static site is hosted correctly.';
+      window.scrollTo({ top: document.getElementById('demo').offsetTop - 20, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
